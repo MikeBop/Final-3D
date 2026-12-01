@@ -6623,7 +6623,7 @@ MonoBehaviour:
   _animator: {fileID: 7777780150010006648}
   _moveSpeed: 6
   _jump: 5
-  _mouseSensitivity: 5
+  _mouseSensitivity: 1.25
 --- !u!54 &7777780150010006647
 Rigidbody:
   m_ObjectHideFlags: 0

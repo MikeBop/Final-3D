@@ -7,7 +7,7 @@ For double jumping I was able to quickly figure out I needed to tag the terrain 
 if what the player touched was indeed ground. Then I would set the _isGrounded variable to true which would allow the player to jump and viseversa wouldn't if it was false. 
 
 ### Milestone 2
-TODO.
+My only main technical problems for milestone 2 was managing the collisions of objects picked up by the katamari and the npc explosion. I initially tried following the instructions to turn off their colliders, but when I would go pick up the npc it would fly away into the sky after being ejected from the katamari. At first I thought it's colliders weren't being restored properly, but I checked and they were. The actual problem was my check for whether it exploded or not. I wrote "GetComponent<Katamari>() == null" instead of "GetComponents<Katamari>() == null". The plural version returns an array which is empty instead of the value of null when nothing is found. So the condition was never true and the npc never truly exploded and instead floated off into space. For the collider issue I ran into the rare error "null item in Katamari collectables list". This had to do with my npc being destroyed before being removed from the list. Because of the previous issue the npc would still be a tangible object in the world after failing to explode, causing errors when It collided with the katamari again after it was ejected.  
 
 ## Playtesting Reports
 ### Milestone 1
@@ -32,10 +32,10 @@ Only "bugs" I found were.
 
 ### Milestone 2
 #### Report 1
-TODO.
+Hello, I've playtested your game and it meets all the milestone 2 requirements. I like how you added a different type of npc to your game. The only bug I found which seems to be a common issue across everyone's 3d game is if you run into a tree with the katamari it either clips you or the katamari under the map.
 
 #### Report 2
-TODO.
+Hello, your game seems to meet all the milestone 2 requirements 👍 . Only "bug" I found is the player clips under the map if you run into a tree with the katamari.
 
 ## Open-Source Assets
 - [Ground textures and skybox](https://assetstore.unity.com/packages/3d/environments/landscapes/mountain-stylized-fantasy-environment-307488)
